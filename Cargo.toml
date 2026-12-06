@@ -1,0 +1,28 @@
+[package]
+name = "lockfree-queue-lab"
+version = "0.1.0"
+edition = "2021"
+description = "SPSC/MPMC lock-free ring buffers in Rust, measured and explained"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+loom = { version = "0.7", optional = true }
+
+[dev-dependencies]
+proptest = "1"
+
+[features]
+default = []
+# Enable loom atomics for model-checked tests only:
+#   cargo test --test loom_spsc --release --features loom
+loom = ["dep:loom"]
+
+[[bin]]
+name = "queue-bench"
+path = "src/bin/queue_bench.rs"
+required-features = []
+
+[profile.release]
+lto = true
+codegen-units = 1
